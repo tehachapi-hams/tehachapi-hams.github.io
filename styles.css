@@ -1,0 +1,235 @@
+:root {
+  color-scheme: dark;
+  font-family: "DejaVu Sans Mono", Menlo, Consolas, ui-monospace, monospace;
+  font-variant-ligatures: none;
+  color: #e8e4dc;
+  background: #14141c;
+  --trace-teal: #9ad9c4;
+  --trace-rose: #d58dac;
+  --frame-ink: #a47b9d;
+  --guide-ink: #4b4b61;
+  --noise-ink: #798894;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  display: grid;
+  align-items: center;
+  min-block-size: 100vh;
+  min-block-size: 100svh;
+  margin: 0;
+  background: linear-gradient(135deg, #14141c, #1a1823);
+}
+
+.landing {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: clamp(1.5rem, 3vw, 2.4rem);
+  inline-size: min(calc(100% - 4rem), 70rem);
+  margin-inline: auto;
+  padding-block: clamp(3rem, 6vw, 5rem);
+}
+
+.title {
+  margin: 0;
+}
+
+.visually-hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.wordmark {
+  display: block;
+  inline-size: min(100%, 44.875rem);
+  block-size: auto;
+  margin-inline: auto;
+}
+
+.wordmark-name {
+  stroke: #c1e2bf;
+}
+
+.wordmark-accent {
+  stroke: #78e779;
+}
+
+.wordmark-wave {
+  stroke: #b8fa99;
+  stroke-width: 3.5;
+}
+
+.description {
+  justify-self: center;
+  inline-size: min(100%, 76ch);
+  padding: clamp(0.875rem, 2vw, 1.5rem);
+  border: 1px solid var(--guide-ink);
+  background: #08090d;
+  color: #c4c0cb;
+  font-size: clamp(1rem, 1.34vw, 1.125rem);
+  line-height: 1.6;
+  text-align: center;
+  text-wrap: pretty;
+}
+
+.description p {
+  margin: 0;
+}
+
+.description p + p {
+  margin-block-start: 1em;
+}
+
+.description a {
+  color: var(--trace-teal);
+  text-underline-offset: 0.26em;
+}
+
+.resource-links ul {
+  display: grid;
+  justify-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.resource-links a {
+  display: flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+  padding-inline: 0.625rem;
+  color: var(--link-color, #e2e0e9);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  text-align: center;
+  text-decoration: underline;
+  text-decoration-color: #8d8199;
+  text-underline-offset: 0.26em;
+}
+
+.resource-links li:first-child {
+  --link-color: #a2e992;
+  font-weight: 700;
+}
+
+.resource-links a:hover,
+.resource-links a:focus-visible {
+  color: #ffffff;
+  background: #242431;
+  text-decoration-color: currentColor;
+}
+
+.resource-links a:focus-visible {
+  outline: 2px solid var(--trace-teal);
+  outline-offset: -2px;
+}
+
+.scopes {
+  display: grid;
+  grid-template-columns: minmax(0, 2.65fr) minmax(0, 1fr);
+  gap: clamp(0.5rem, 1.5vw, 1rem);
+  min-inline-size: 0;
+}
+
+.scope {
+  position: relative;
+  overflow: hidden;
+  min-inline-size: 0;
+  min-block-size: clamp(6.5rem, 23vw, 17rem);
+  background: #11151d;
+  font-size: clamp(0.625rem, 1.05vw, 0.9375rem);
+  line-height: 1.15;
+}
+
+.scope-cell {
+  position: absolute;
+  inline-size: 1ch;
+  block-size: 1lh;
+  visibility: hidden;
+}
+
+.scope :is(pre, canvas) {
+  position: absolute;
+  inset-block-start: var(--frame-y, 0px);
+  inset-inline-start: var(--frame-x, 0px);
+  margin: 0;
+  font: inherit;
+  white-space: pre;
+  user-select: none;
+}
+
+.scope .scope-interior {
+  inset-block-start: calc(var(--frame-y, 0px) + 1lh);
+  inset-inline-start: calc(var(--frame-x, 0px) + 1ch);
+}
+
+.scope-frame {
+  color: var(--frame-ink);
+}
+
+.scope-guides {
+  color: var(--guide-ink);
+}
+
+.scope--decoder {
+  container-type: inline-size;
+}
+
+.decoder-readout {
+  position: absolute;
+  inset-inline: calc(var(--frame-x, 0px) + 1ch);
+  inset-block-end: calc(var(--frame-y, 0px) + 1lh);
+  margin: 0;
+  color: #70ff67;
+  text-align: center;
+}
+
+.decoder-text {
+  font-size: min(1em, 5.5cqi);
+  white-space: pre;
+}
+
+.decoder-pending {
+  color: var(--guide-ink);
+}
+
+.scope--xy {
+  --frame-ink: #7b829f;
+}
+
+@media (min-width: 52rem) {
+  .resource-links ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    column-gap: 1.25rem;
+  }
+
+  .resource-links li:first-child {
+    display: flex;
+    flex-basis: 100%;
+    justify-content: center;
+  }
+}
+
+@media (width < 46rem) {
+  body {
+    align-items: start;
+  }
+
+  .landing {
+    inline-size: min(calc(100% - 2.5rem), 34rem);
+    padding-block: clamp(2.5rem, 9vw, 4rem);
+  }
+
+  .scopes {
+    grid-template-columns: minmax(0, 2.25fr) minmax(0, 1fr);
+  }
+}
