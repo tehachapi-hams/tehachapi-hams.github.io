@@ -35,8 +35,10 @@ const symbols = Array.from({ length: packet.length / samplesPerSymbol }, (_, sym
 });
 const spectrogram = buildSpectrogram(signal);
 const decodedMessage = decodeAscii(symbols);
-const receivedText = document.querySelector(".decoder-received");
-const pendingText = document.querySelector(".decoder-pending");
+const decoderText = document.querySelector(".decoder-text");
+const receivedText = decoderText.querySelector(".decoder-received");
+const decoderPattern = document.querySelector(".decoder-pattern");
+decoderText.style.inlineSize = `${decodedMessage.length}ch`;
 document.querySelector(".decoder-ascii").textContent = decodedMessage;
 
 const plots = Array.from(document.querySelectorAll(".scope"), (scope) => {
@@ -282,10 +284,6 @@ function paintScopes() {
   if (receivedText.textContent !== decoded) {
     receivedText.textContent = decoded;
   }
-  const pending = "░".repeat(decodedMessage.length - receivedBytes);
-  if (pendingText.textContent !== pending) {
-    pendingText.textContent = pending;
-  }
 
   for (const plot of plots) {
     if (!plot.columns) {
@@ -322,7 +320,9 @@ function sizeScopes() {
     plot.signalRows = plot.isSpectrogram ? Math.max(1, rows - 2) : rows;
     plot.cellWidth = cellWidth;
     plot.cellHeight = cellHeight;
-    if (!plot.isSpectrogram) {
+    if (plot.isSpectrogram) {
+      decoderPattern.textContent = "░".repeat(columns);
+    } else {
       plot.lastDotX = columns * 2 - 1;
       plot.lastDotY = rows * 4 - 1;
       plot.dots = new Uint8Array(columns * rows);

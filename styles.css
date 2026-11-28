@@ -186,18 +186,49 @@ body {
   position: absolute;
   inset-inline: calc(var(--frame-x, 0px) + 1ch);
   inset-block-end: calc(var(--frame-y, 0px) + 1lh);
+  display: grid;
+  place-items: center;
+  block-size: 1lh;
   margin: 0;
   color: #70ff67;
-  text-align: center;
+}
+
+.decoder-pattern {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  color: var(--guide-ink);
+  white-space: pre;
+  user-select: none;
 }
 
 .decoder-text {
+  position: relative;
+  display: flex;
+  align-items: center;
   font-size: min(1em, 5.5cqi);
   white-space: pre;
 }
 
-.decoder-pending {
-  color: var(--guide-ink);
+.decoder-pattern:not(:empty) ~ .decoder-text::after {
+  content: "";
+  flex: none;
+  box-sizing: border-box;
+  inline-size: 1ch;
+  block-size: 0.9em;
+  border: 1px solid currentColor;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .decoder-text::after {
+    animation: blink-cursor 1.2s step-end infinite;
+  }
+}
+
+@keyframes blink-cursor {
+  50% {
+    opacity: 0;
+  }
 }
 
 .scope--xy {
